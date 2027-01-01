@@ -24,12 +24,12 @@ public class Utils {
 
     }
     public  static String getLastMonth(){
+        // Calendar.MONTH is 0-based; subtracting via add() also rolls the year back in January
+        // (e.g. Jan 2027 -> "2026-Dec") instead of indexing months[-1].
         Calendar c=Calendar.getInstance();
-        int month = c.get(Calendar.MONTH);
+        c.add(Calendar.MONTH, -1);
         String[] months = new DateFormatSymbols().getShortMonths();
-        String lastMonth;
-        lastMonth=c.get(Calendar.YEAR)+"-"+months[month-1];
-        return lastMonth;
+        return c.get(Calendar.YEAR)+"-"+months[c.get(Calendar.MONTH)];
 
     }
     public  static String getToken(String token){
