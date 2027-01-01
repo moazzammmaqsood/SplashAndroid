@@ -13,7 +13,11 @@ ALIAS="${2:-}"
 if JH=$(/usr/libexec/java_home -v 11 2>/dev/null); then export JAVA_HOME="$JH"; fi
 echo "Using Java: $("${JAVA_HOME:-/usr}/bin/java" -version 2>&1 | head -1)"
 
-SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/opt/homebrew/share/android-commandlinetools}}"
+SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+if [ -z "$SDK" ]; then
+  for d in "$HOME/Library/Android/sdk" /opt/homebrew/share/android-commandlinetools; do [ -d "$d/build-tools" ] && SDK="$d" && break; done
+fi
+SDK="${SDK:-$HOME/Library/Android/sdk}"
 BT="$SDK/build-tools/29.0.3"
 [ -x "$BT/apksigner" ] || { echo "Android build-tools 29.0.3 not found in $SDK (see setup steps)"; exit 1; }
 echo "sdk.dir=$SDK" > local.properties
